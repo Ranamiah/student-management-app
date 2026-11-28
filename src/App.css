@@ -1,0 +1,205 @@
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  font-size: 1.6rem;
+  color: #1e3a8a;
+}
+
+.total {
+  background: #1e3a8a;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+/* ---------- Layout: বাঁয়ে ফর্ম, ডানে লিস্ট ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Form ---------- */
+.student-form h2 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+.student-form label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.student-form input,
+.student-form select,
+.search-bar input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  background: #fff;
+}
+
+.student-form input:focus,
+.student-form select:focus,
+.search-bar input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary { background: #2563eb; color: #fff; flex: 1; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-secondary { background: #e2e8f0; color: #1e293b; }
+.btn-edit { background: #f59e0b; color: #fff; padding: 6px 12px; }
+.btn-delete { background: #ef4444; color: #fff; padding: 6px 12px; }
+.btn-edit:hover { background: #d97706; }
+.btn-delete:hover { background: #dc2626; }
+
+/* ---------- Search ---------- */
+.search-bar {
+  margin-bottom: 16px;
+}
+
+/* ---------- Table ---------- */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.student-table th,
+.student-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.student-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+}
+
+.student-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.empty {
+  text-align: center;
+  color: #64748b;
+  padding: 30px 0;
+}
+
+/* ---------- Responsive: ট্যাবলেট ---------- */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr; /* ফর্ম আর লিস্ট উপর-নিচে */
+  }
+}
+
+/* ---------- Responsive: মোবাইল — টেবিলকে কার্ডে রূপান্তর ---------- */
+@media (max-width: 600px) {
+  .app-header h1 { font-size: 1.3rem; }
+
+  .student-table thead { display: none; }
+
+  .student-table tr {
+    display: block;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    padding: 8px;
+  }
+
+  .student-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: none;
+    padding: 6px 8px;
+    word-break: break-word;
+  }
+
+  /* data-label থেকে কলামের নাম বাঁ পাশে দেখাচ্ছি */
+  .student-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .actions { justify-content: flex-end; }
+  .actions::before { margin-right: auto; }
+}
